@@ -1,135 +1,192 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <title>LGS Taktikleri</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<title>LGS Taktikleri</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;}
+    body{
+        background: linear-gradient(135deg, #1c1c1c 0%, #4d0000 40%, #f5f5f5 100%);
+        color:#111;
+        line-height:1.6;
+        min-height:100vh;
+        position:relative;
+    }
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: Arial, Helvetica, sans-serif;
-        }
+    /* SAĞ TARAF GÖRSEL */
+    .side-image{
+        position:fixed;
+        right:20px;
+        top:100px;
+        width:200px;
+        max-width:25%;
+        z-index:1;
+        opacity:0.9;
+    }
 
-        body {
-            background-color: #f4f4f4;
-            color: #111;
-        }
+    header{
+        padding:60px 40px;
+        text-align:left;
+        position:relative;
+        z-index:2;
+        color:#fff;
+    }
+    header h1{
+        font-size:64px;
+        font-weight:bold;
+        margin-bottom:15px;
+        text-shadow:1px 1px 3px rgba(0,0,0,0.7);
+    }
+    header p{
+        font-size:20px;
+        max-width:800px;
+        color:#ddd;
+    }
 
-        header {
-            background-color: #000;
-            color: #fff;
-            padding: 40px 20px;
-            text-align: center;
-        }
+    .container{
+        max-width:700px;
+        margin:20px 40px 40px 40px;
+        display:flex;
+        flex-direction:column;
+        gap:20px;
+        align-items:flex-start;
+        position:relative;
+        z-index:2;
+    }
 
-        header h1 {
-            font-size: 48px;
-            margin-bottom: 10px;
-        }
+    .card{
+        background:#ffffffdd; /* biraz şeffaf, arka plan görünür */
+        border-radius:14px;
+        padding:30px;
+        width:100%;
+        box-shadow:0 10px 25px rgba(0,0,0,0.15);
+        transition:0.3s;
+        text-align:left;
+        backdrop-filter: blur(3px);
+    }
+    .card:hover{
+        transform: translateY(-5px);
+        box-shadow:0 15px 35px rgba(0,0,0,0.25);
+    }
+    .card h2{
+        margin-bottom:15px;
+        color:#111;
+    }
+    .card p{
+        color:#222;
+        margin-bottom:20px;
+    }
+    .btn{
+        display:inline-block;
+        padding:12px 22px;
+        background:#111;
+        color:#fff;
+        text-decoration:none;
+        border-radius:10px;
+        transition:0.3s;
+        cursor:pointer;
+    }
+    .btn:hover{
+        background:#b30000;
+    }
 
-        header p {
-            font-size: 18px;
-            color: #ccc;
-        }
+    .details{
+        display:none;
+        padding:20px 20px 20px 40px;
+        background:#eee;
+        border-left:4px solid #111;
+        border-radius:0 0 10px 10px;
+        margin-top:10px;
+        color:#111;
+    }
 
-        .container {
-            max-width: 1000px;
-            margin: 40px auto;
-            padding: 0 20px;
-        }
+    footer{
+        text-align:center;
+        padding:40px 20px;
+        background:#2c2c2c;
+        color:#ccc;
+        margin-top:40px;
+        position:relative;
+        z-index:2;
+    }
 
-        .card {
-            background: #fff;
-            border-radius: 12px;
-            padding: 25px;
-            margin-bottom: 25px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-        }
-
-        .card h2 {
-            margin-bottom: 10px;
-        }
-
-        .card p {
-            color: #444;
-            line-height: 1.6;
-        }
-
-        .btn {
-            display: inline-block;
-            margin-top: 15px;
-            padding: 12px 20px;
-            background: #000;
-            color: #fff;
-            text-decoration: none;
-            border-radius: 8px;
-            transition: 0.3s;
-        }
-
-        .btn:hover {
-            background: #444;
-        }
-
-        footer {
-            text-align: center;
-            padding: 30px;
-            background: #eaeaea;
-            color: #555;
-            margin-top: 40px;
-        }
-    </style>
+    @media(max-width:768px){
+        header h1{font-size:48px;}
+        header p{font-size:16px;}
+        .container{margin:20px 20px 40px 20px;}
+        .side-image{position:static;width:80%;margin:20px auto;display:block;}
+    }
+</style>
 </head>
 <body>
 
+<img src="https://i.ibb.co/2NKD1kD/books-pencil.png" alt="Kitap ve Kalem" class="side-image">
+
 <header>
     <h1>LGS TAKTİKLERİ</h1>
-    <p>İnsan yapımı, sade ve profesyonel çalışma rehberi</p>
+    <p>
+        Bu sayfada LGS’ye hazırlık için her dersin taktikleri detaylı şekilde sunulmuştur. 
+        Matematik, Türkçe, Fen Bilimleri, İnkılap ve Din bilgisi dersleri için günlük çalışma, soru çözme ve sınav stratejileri burada.
+    </p>
 </header>
 
 <div class="container">
 
     <div class="card">
         <h2>📐 Matematik Taktikleri</h2>
-        <p>
-            Günlük problem çözümü, hız kazanma teknikleri ve soru tiplerine göre çalışma
-            stratejileri bu bölümde.
-        </p>
-        <a class="btn" href="#">Ayrıntıya Git</a>
+        <p>Problem çözme hızını artırmak için günlük 20-30 soru çöz. Önce temel konuları tamamla.</p>
+        <button class="btn" onclick="toggleDetails('math')">Ayrıntılara Git</button>
+        <div class="details" id="math">
+            <p>
+                Matematikte konuları gruplara ayır, önce temel konuları bitir. Günlük deneme ve soru çözümü ile hızını ölç.
+                Zaman yönetimi ve yanlış analizleri çok önemlidir. Karmaşık soruları çözmeden önce mantığını kavra.
+            </p>
+        </div>
     </div>
 
     <div class="card">
         <h2>📖 Türkçe Taktikleri</h2>
-        <p>
-            Paragraf sorularında dikkat, anlam bilgisi ve yazım–noktalama için net kurallar.
-        </p>
-        <a class="btn" href="#">Ayrıntıya Git</a>
+        <p>Paragraf sorularında ana fikri yakalama, anlam bilgisi ve bağlam çözümleme tekniklerini uygula.</p>
+        <button class="btn" onclick="toggleDetails('turkce')">Ayrıntılara Git</button>
+        <div class="details" id="turkce">
+            <p>
+                Yazım ve noktalama için kısa notlar çıkar. Deneme çözerken yanlışlarını analiz et. Paragraf sorularını anlam bağlamında çöz, önemli kelime ve ifadeleri not al.
+            </p>
+        </div>
     </div>
 
     <div class="card">
         <h2>🔬 Fen Bilimleri Taktikleri</h2>
-        <p>
-            Grafik okuma, deney yorumlama ve ezber değil mantık odaklı çalışma sistemi.
-        </p>
-        <a class="btn" href="#">Ayrıntıya Git</a>
+        <p>Grafik, tablo ve deney sorularında mantığı kavramaya odaklan.</p>
+        <button class="btn" onclick="toggleDetails('fen')">Ayrıntılara Git</button>
+        <div class="details" id="fen">
+            <p>
+                Ezber yerine mantık kullan, kısa notlar oluştur ve sık sık deneme çöz. Deney sorularını mantık çerçevesinde çöz, grafikleri dikkatle incele.
+            </p>
+        </div>
     </div>
 
     <div class="card">
         <h2>🌍 İnkılap & Din</h2>
-        <p>
-            Yorum soruları, kavram eşleştirme ve kısa notlarla maksimum verim.
-        </p>
-        <a class="btn" href="#">Ayrıntıya Git</a>
+        <p>Kavram eşleştirme ve yorum sorularını hızlı çöz.</p>
+        <button class="btn" onclick="toggleDetails('inkilap')">Ayrıntılara Git</button>
+        <div class="details" id="inkilap">
+            <p>
+                Önemli tarihleri ve kavramları kısa notlarla tekrar et. Deneme soruları ile bilgilerini pekiştir. Tarihsel olayları kronolojik sırayla öğrenmek faydalı.
+            </p>
+        </div>
     </div>
 
     <div class="card">
         <h2>📅 Genel LGS Stratejisi</h2>
-        <p>
-            Son ay planı, deneme analizi, moral yönetimi ve sınav günü taktikleri.
-        </p>
-        <a class="btn" href="#">Ayrıntıya Git</a>
+        <p>Deneme sınavlarını analiz et, eksik konuları tekrar et.</p>
+        <button class="btn" onclick="toggleDetails('genel')">Ayrıntılara Git</button>
+        <div class="details" id="genel">
+            <p>
+                Moral ve motivasyon yönetimi, sınav günü stratejileri. Günlük planına göre çalışma saatlerini ayarla ve düzenli tekrar yap.
+            </p>
+        </div>
     </div>
 
 </div>
@@ -137,6 +194,18 @@
 <footer>
     © 2026 LGS Botu | Hazırlayan: Sen
 </footer>
+
+<script>
+function toggleDetails(id){
+    const detail = document.getElementById(id);
+    const isVisible = detail.style.display === 'block';
+    document.querySelectorAll('.details').forEach(d => d.style.display = 'none');
+    if(!isVisible){
+        detail.style.display = 'block';
+        detail.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+}
+</script>
 
 </body>
 </html>
